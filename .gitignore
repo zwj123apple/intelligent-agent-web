@@ -1,0 +1,66 @@
+# ========================
+# 1. 操作系统 & 编辑器配置
+# ========================
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+*.bak
+*~
+.idea/  # PyCharm / IntelliJ IDEA files
+.ipynb_checkpoints  # Jupyter Notebook checkpoints
+
+# ========================
+# 2. Python 后端相关 (backend 目录)
+# ========================
+# 虚拟环境目录
+venv/
+.env/
+
+# Python 编译产物
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+
+# Python 依赖安装目录 (通常在 venv 内部，但保险起见)
+/backend/env/
+/backend/lib/
+
+# Python Wheel 文件
+*.whl
+
+# Coverage report files
+.coverage
+htmlcov/
+
+# Logs and databases
+*.log
+*.sqlite3
+db.sqlite3
+
+# ========================
+# 3. JavaScript 前端相关 (frontend 目录)
+# ========================
+# Node 依赖包
+/frontend/node_modules/
+
+# 编译/构建输出目录 (对于 Vite/React 项目)
+/frontend/dist/
+/frontend/build/
+
+# 锁文件 (通常应提交，但如果您想忽略，可以取消注释)
+# /frontend/package-lock.json
+# /frontend/yarn.lock
+# /frontend/pnpm-lock.yaml
+
+# Vite 缓存目录
+.vite/
+
+# ========================
+# 4. 其它特定文件
+# ========================
+# 运行脚本产生的日志或临时文件
+nohup.out
+temp/
