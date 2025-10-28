@@ -225,6 +225,11 @@ class BaseAgent:
             "available_tools": self.available_tools
         }
 
+    def reset_history(self):
+        """清空 Agent 的消息和任务历史"""
+        self.message_history = []
+        self.task_history = []
+
 
 class CoordinatorAgent(BaseAgent):
     """协调者Agent - 负责任务分配和结果整合"""
@@ -595,7 +600,17 @@ class MultiAgentSystem:
             if agent_status['available_tools']:
                 print(f"    可用工具: {', '.join(agent_status['available_tools'][:3])}...")
 
+    def reset_system(self):
+        """清空系统所有任务和Agent历史，恢复到初始状态"""
+        # 1. 清空所有Agent的历史
+        for agent in self.agents.values():
+            agent.reset_history()
 
+        # 2. 清空系统执行历史
+        self.execution_history = []
+
+        print("✅ MultiAgentSystem 已重置")
+        return True
 # 便捷函数
 def create_multi_agent_system() -> MultiAgentSystem:
     """创建多Agent系统"""
@@ -606,3 +621,5 @@ def run_multi_agent_task(task: str, verbose: bool = True) -> str:
     """运行多Agent任务"""
     system = create_multi_agent_system()
     return system.execute_task(task, verbose=verbose)
+
+

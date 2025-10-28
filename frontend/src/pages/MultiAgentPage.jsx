@@ -1,16 +1,28 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useAgent } from "../contexts/AgentContext";
 import "../styles/MultiAgentPage.css";
 
 function MultiAgentPage() {
-  const { multiAgentAPI, sendMessage, loading } = useAgent();
+  const { multiAgentAPI } = useAgent();
   const [agents, setAgents] = useState([]);
   const [status, setStatus] = useState(null);
   const [taskInput, setTaskInput] = useState("");
   const [executionHistory, setExecutionHistory] = useState([]);
+  // 【新增状态】: 用于管理异步任务
+  const [isPolling, setIsPolling] = useState(false);
+  const [currentTaskId, setCurrentTaskId] = useState(null);
+  const [currentTaskStatus, setCurrentTaskStatus] = useState(null); // PENDING, RUNNING, COMPLETED, FAILED
+  // 用于存储 setInterval ID，方便清除
+  const pollingIntervalRef = useRef(null);
 
   useEffect(() => {
     loadData();
+    // 【新增】: 组件卸载时清除定时器，防止内存泄漏
+    return () => {
+      if (pollingIntervalRef.current) {
+        clearInterval(pollingIntervalRef.current);
+      }
+    };
   }, []);
 
   const loadData = async () => {
@@ -28,18 +40,123 @@ function MultiAgentPage() {
     }
   };
 
+  const checkTaskStatus = async (taskId) => {
+    try {
+      const statusData = await multiAgentAPI.getTaskStatus(taskId);
+      setCurrentTaskStatus(statusData.status);
+
+      if (statusData.status === "COMPLETED" || statusData.status === "FAILED") {
+        // 任务结束，停止轮询
+        clearInterval(pollingIntervalRef.current);
+        setIsPolling(false);
+        setCurrentTaskId(null);
+
+        // 刷新页面的数据 (例如执行历史)
+        await loadData();
+
+        if (statusData.status === "FAILED") {
+          console.error("Task failed:", statusData.result);
+          alert(`任务失败: ${statusData.result.substring(0, 100)}...`); // 给出提示
+        }
+        // 如果成功，用户可以在执行历史中看到结果
+      } else if (statusData.status === "RUNNING") {
+        // 【新增逻辑】
+        // 任务正在运行，刷新 Agent 团队状态，但不更新历史记录，避免闪烁
+        // 我们可以创建一个轻量级的刷新函数
+        await refreshAgentStats();
+      }
+    } catch (error) {
+      console.error("Error polling task status:", error);
+      clearInterval(pollingIntervalRef.current); // 出错时也停止轮询
+      setIsPolling(false);
+    }
+  };
+
+  // 【新增函数】：仅刷新 Agent 列表和系统状态
+  const refreshAgentStats = async () => {
+    try {
+      const [agentsData, statusData] = await Promise.all([
+        multiAgentAPI.getAgents(), // 获取 Agent 列表和统计
+        multiAgentAPI.getStatus(), // 获取系统状态
+      ]);
+      setAgents(agentsData.agents || []);
+      setStatus(statusData.status || {}); // 注意：这里不设置 executionHistory，因为它可能在任务完成前是未完成的状态
+    } catch (error) {
+      console.error("Error refreshing agent stats:", error);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!taskInput.trim() || loading) return;
+    // 【修改】: 检查 isPolling
+    if (!taskInput.trim() || isPolling) return;
 
     const task = taskInput.trim();
     setTaskInput("");
 
+    // 启动 Loading 状态
+    setIsPolling(true);
+    setCurrentTaskStatus("PENDING");
+
     try {
-      await sendMessage(task);
-      await loadData(); // 刷新状态
+      // 1. 调用启动任务 API (原 sendMessage 的功能)
+      const { task_id } = await multiAgentAPI.startTask(task);
+
+      if (!task_id) throw new Error("API did not return a task_id");
+
+      setCurrentTaskId(task_id);
+
+      // 2. 启动定时轮询
+      // 立即检查一次状态
+      await checkTaskStatus(task_id);
+
+      // 设置定时器，每 3 秒检查一次
+      pollingIntervalRef.current = setInterval(() => {
+        checkTaskStatus(task_id);
+      }, 3000);
     } catch (error) {
-      console.error("Error:", error);
+      console.error("Error starting multi-agent task:", error);
+      // 任务启动失败，停止 loading
+      setIsPolling(false);
+      setCurrentTaskStatus(null);
+      alert(`任务启动失败: ${error.message}`);
+    }
+  };
+
+  // 【新增函数】: 根据状态显示按钮文本
+  const getButtonText = () => {
+    if (!isPolling) return "🚀 开始协作";
+    switch (currentTaskStatus) {
+      case "PENDING":
+        return "⏳ 任务排队中...";
+      case "RUNNING":
+        return "🧠 正在执行...";
+      case "COMPLETED": // 理论上不会出现，但为了保险
+        return "✅ 已完成";
+      case "FAILED":
+        return "❌ 任务失败";
+      default:
+        return "⏳ 等待响应...";
+    }
+  };
+
+  const handleClearAll = async () => {
+    try {
+      // 确认是否停止了轮询，如果还在轮询，先停止
+      if (pollingIntervalRef.current) {
+        clearInterval(pollingIntervalRef.current);
+        setIsPolling(false);
+        setCurrentTaskId(null);
+      }
+
+      await multiAgentAPI.clearAllTasks(); // 调用后端清空 API
+
+      // 成功清空后，重新加载数据，看到清空后的状态 (0 历史, 0 统计)
+      await loadData();
+      alert("🚀 多Agent 系统已重置，所有任务和历史记录已清空!");
+    } catch (error) {
+      console.error("清空失败:", error);
+      console.error(`清空失败: ${error.message}`);
     }
   };
 
@@ -94,7 +211,12 @@ function MultiAgentPage() {
       {/* 头部 */}
       <div className="page-header">
         <div className="header-left">
-          <h1>👥 多Agent协作系统</h1>
+          <h1>
+            👥 多Agent协作系统
+            <button onClick={handleClearAll} className="clear-all-btn">
+              清空所有任务及历史
+            </button>
+          </h1>
           <p className="subtitle">6个专业Agent分工协作</p>
         </div>
 
@@ -203,16 +325,19 @@ function MultiAgentPage() {
             onChange={(e) => setTaskInput(e.target.value)}
             placeholder="描述你的复杂任务，多个Agent会协作完成..."
             rows="4"
-            disabled={loading}
+            // 【修改】: 轮询时禁用输入
+            disabled={isPolling}
             className="task-input"
           />
 
           <button
             type="submit"
-            disabled={loading || !taskInput.trim()}
+            // 【修改】: 轮询时禁用按钮
+            disabled={isPolling || !taskInput.trim()}
             className="submit-btn"
           >
-            {loading ? "⏳ 执行中..." : "🚀 开始协作"}
+            {/* 【修改】: 调用新的按钮文本函数 */}
+            {getButtonText()}
           </button>
         </form>
 
@@ -221,6 +346,13 @@ function MultiAgentPage() {
           <span>
             提示: 多Agent模式适合复杂任务，如研究报告、数据分析、代码开发等
           </span>
+          {/* 【新增】: 任务状态提示 */}
+          {isPolling && currentTaskStatus && (
+            <span style={{ marginLeft: "20px", fontWeight: "bold" }}>
+              当前状态: {getButtonText().replace(/^[^\s]+/, "")}
+              {currentTaskId && ` (ID: ${currentTaskId.substring(0, 4)}...)`}
+            </span>
+          )}
         </div>
       </div>
 
@@ -234,7 +366,21 @@ function MultiAgentPage() {
               <div key={index} className="history-item">
                 <div className="history-icon">📋</div>
                 <div className="history-content">
-                  <div className="history-request">{item.request}</div>
+                  <div className="history-request">
+                    {item.request}
+                    {item.final_result && (
+                      <div
+                        style={{
+                          marginTop: "5px",
+                          fontSize: "0.85em",
+                          color: "#666",
+                          whiteSpace: "pre-wrap",
+                        }}
+                      >
+                        **最终报告：** {item.final_result}
+                      </div>
+                    )}
+                  </div>
                   <div className="history-time">
                     {new Date(item.timestamp).toLocaleString("zh-CN")}
                   </div>

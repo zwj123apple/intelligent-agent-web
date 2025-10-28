@@ -1,0 +1,1144 @@
+{
+  "documents": {
+    "c2d0b0e583793e7f": {
+      "doc_id": "c2d0b0e583793e7f",
+      "content": "机器学习学习路径分为以下几个阶段：\n\n1. 数学基础\n   - 线性代数\n   - 概率论与统计\n   - 微积分\n   - 优化理论\n\n2. 编程基础\n   - Python编程\n   - 数据处理（NumPy, Pandas）\n   - 数据可视化（Matplotlib, Seaborn）\n\n3. 机器学习基础\n   - 监督学习（回归、分类）\n   - 无监督学习（聚类、降维）\n   - 模型评估与选择\n\n4. 深度学习\n   - 神经网络基础\n   - 卷积神经网络（CNN）\n   - 循环神经网络（RNN）\n   - Transformer架构\n\n5. 实践项目\n   - Kaggle竞赛\n   - 开源项目贡献\n   - 自主项目开发\n\n6. 进阶方向\n   - 计算机视觉\n   - 自然语言处理\n   - 强化学习\n   - 推荐系统",
+      "metadata": {
+        "title": "机器学习学习路径概述",
+        "category": "学习笔记",
+        "source": null
+      },
+      "created_at": "2025-10-28T15:01:36.949450",
+      "updated_at": "2025-10-28T15:01:36.949450",
+      "tags": [
+        "机器学习",
+        "学习路径",
+        "人工智能"
+      ]
+    }
+  },
+  "knowledge_graph": {
+    "entities": {
+      "学习": {
+        "type": "keyword",
+        "properties": {
+          "frequency": 7,
+          "source_doc": "c2d0b0e583793e7f"
+        },
+        "related": [
+          "神经",
+          "机器",
+          "网络",
+          "机器学",
+          "经网络",
+          "经网",
+          "基础",
+          "神经网",
+          "项目"
+        ]
+      },
+      "基础": {
+        "type": "keyword",
+        "properties": {
+          "frequency": 4,
+          "source_doc": "c2d0b0e583793e7f"
+        },
+        "related": [
+          "神经",
+          "机器",
+          "网络",
+          "机器学",
+          "经网络",
+          "经网",
+          "项目",
+          "神经网",
+          "学习"
+        ]
+      },
+      "神经": {
+        "type": "keyword",
+        "properties": {
+          "frequency": 3,
+          "source_doc": "c2d0b0e583793e7f"
+        },
+        "related": [
+          "机器",
+          "网络",
+          "机器学",
+          "经网络",
+          "经网",
+          "基础",
+          "神经网",
+          "项目",
+          "学习"
+        ]
+      },
+      "神经网": {
+        "type": "keyword",
+        "properties": {
+          "frequency": 3,
+          "source_doc": "c2d0b0e583793e7f"
+        },
+        "related": [
+          "神经",
+          "机器",
+          "网络",
+          "机器学",
+          "经网络",
+          "经网",
+          "基础",
+          "项目",
+          "学习"
+        ]
+      },
+      "经网": {
+        "type": "keyword",
+        "properties": {
+          "frequency": 3,
+          "source_doc": "c2d0b0e583793e7f"
+        },
+        "related": [
+          "神经",
+          "机器",
+          "网络",
+          "机器学",
+          "经网络",
+          "基础",
+          "神经网",
+          "项目",
+          "学习"
+        ]
+      },
+      "经网络": {
+        "type": "keyword",
+        "properties": {
+          "frequency": 3,
+          "source_doc": "c2d0b0e583793e7f"
+        },
+        "related": [
+          "神经",
+          "机器",
+          "网络",
+          "机器学",
+          "经网",
+          "基础",
+          "神经网",
+          "项目",
+          "学习"
+        ]
+      },
+      "网络": {
+        "type": "keyword",
+        "properties": {
+          "frequency": 3,
+          "source_doc": "c2d0b0e583793e7f"
+        },
+        "related": [
+          "神经",
+          "机器",
+          "机器学",
+          "经网络",
+          "经网",
+          "基础",
+          "神经网",
+          "项目",
+          "学习"
+        ]
+      },
+      "项目": {
+        "type": "keyword",
+        "properties": {
+          "frequency": 3,
+          "source_doc": "c2d0b0e583793e7f"
+        },
+        "related": [
+          "神经",
+          "机器",
+          "网络",
+          "机器学",
+          "经网络",
+          "经网",
+          "基础",
+          "神经网",
+          "学习"
+        ]
+      },
+      "机器": {
+        "type": "keyword",
+        "properties": {
+          "frequency": 2,
+          "source_doc": "c2d0b0e583793e7f"
+        },
+        "related": [
+          "神经",
+          "网络",
+          "机器学",
+          "经网络",
+          "经网",
+          "基础",
+          "神经网",
+          "项目",
+          "学习"
+        ]
+      },
+      "机器学": {
+        "type": "keyword",
+        "properties": {
+          "frequency": 2,
+          "source_doc": "c2d0b0e583793e7f"
+        },
+        "related": [
+          "神经",
+          "机器",
+          "网络",
+          "经网络",
+          "经网",
+          "基础",
+          "神经网",
+          "项目",
+          "学习"
+        ]
+      }
+    },
+    "relationships": [
+      {
+        "from": "学习",
+        "to": "基础",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "学习",
+        "to": "神经",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "学习",
+        "to": "神经网",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "学习",
+        "to": "经网",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "学习",
+        "to": "经网络",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "学习",
+        "to": "网络",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "学习",
+        "to": "项目",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "学习",
+        "to": "机器",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "学习",
+        "to": "机器学",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "基础",
+        "to": "神经",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "基础",
+        "to": "神经网",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "基础",
+        "to": "经网",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "基础",
+        "to": "经网络",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "基础",
+        "to": "网络",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "基础",
+        "to": "项目",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "基础",
+        "to": "机器",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "基础",
+        "to": "机器学",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "神经",
+        "to": "神经网",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "神经",
+        "to": "经网",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "神经",
+        "to": "经网络",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "神经",
+        "to": "网络",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "神经",
+        "to": "项目",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "神经",
+        "to": "机器",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "神经",
+        "to": "机器学",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "神经网",
+        "to": "经网",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "神经网",
+        "to": "经网络",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "神经网",
+        "to": "网络",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "神经网",
+        "to": "项目",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "神经网",
+        "to": "机器",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "神经网",
+        "to": "机器学",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "经网",
+        "to": "经网络",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "经网",
+        "to": "网络",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "经网",
+        "to": "项目",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "经网",
+        "to": "机器",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "经网",
+        "to": "机器学",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "经网络",
+        "to": "网络",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "经网络",
+        "to": "项目",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "经网络",
+        "to": "机器",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "经网络",
+        "to": "机器学",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "网络",
+        "to": "项目",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "网络",
+        "to": "机器",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "网络",
+        "to": "机器学",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "项目",
+        "to": "机器",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "项目",
+        "to": "机器学",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      },
+      {
+        "from": "机器",
+        "to": "机器学",
+        "type": "co_occurrence",
+        "properties": {
+          "doc_id": "c2d0b0e583793e7f"
+        },
+        "created_at": "2025-10-28T15:01:36.950449"
+      }
+    ]
+  },
+  "categories": {
+    "学习笔记": [
+      "c2d0b0e583793e7f"
+    ]
+  },
+  "index": {
+    "网络基": [
+      "c2d0b0e583793e7f"
+    ],
+    "处理": [
+      "c2d0b0e583793e7f"
+    ],
+    "路径": [
+      "c2d0b0e583793e7f"
+    ],
+    "络基": [
+      "c2d0b0e583793e7f"
+    ],
+    "化理论": [
+      "c2d0b0e583793e7f"
+    ],
+    "卷积神": [
+      "c2d0b0e583793e7f"
+    ],
+    "计算": [
+      "c2d0b0e583793e7f"
+    ],
+    "然语": [
+      "c2d0b0e583793e7f"
+    ],
+    "强化学": [
+      "c2d0b0e583793e7f"
+    ],
+    "循环": [
+      "c2d0b0e583793e7f"
+    ],
+    "监督学": [
+      "c2d0b0e583793e7f"
+    ],
+    "机视觉": [
+      "c2d0b0e583793e7f"
+    ],
+    "深度学": [
+      "c2d0b0e583793e7f"
+    ],
+    "然语言": [
+      "c2d0b0e583793e7f"
+    ],
+    "型评估": [
+      "c2d0b0e583793e7f"
+    ],
+    "度学习": [
+      "c2d0b0e583793e7f"
+    ],
+    "主项目": [
+      "c2d0b0e583793e7f"
+    ],
+    "transformer": [
+      "c2d0b0e583793e7f"
+    ],
+    "为以": [
+      "c2d0b0e583793e7f"
+    ],
+    "化理": [
+      "c2d0b0e583793e7f"
+    ],
+    "可视": [
+      "c2d0b0e583793e7f"
+    ],
+    "概率论": [
+      "c2d0b0e583793e7f"
+    ],
+    "架构": [
+      "c2d0b0e583793e7f"
+    ],
+    "下几": [
+      "c2d0b0e583793e7f"
+    ],
+    "视觉": [
+      "c2d0b0e583793e7f"
+    ],
+    "贡献": [
+      "c2d0b0e583793e7f"
+    ],
+    "评估与": [
+      "c2d0b0e583793e7f"
+    ],
+    "个阶段": [
+      "c2d0b0e583793e7f"
+    ],
+    "优化理": [
+      "c2d0b0e583793e7f"
+    ],
+    "以下几": [
+      "c2d0b0e583793e7f"
+    ],
+    "目贡": [
+      "c2d0b0e583793e7f"
+    ],
+    "阶方": [
+      "c2d0b0e583793e7f"
+    ],
+    "学基": [
+      "c2d0b0e583793e7f"
+    ],
+    "据处理": [
+      "c2d0b0e583793e7f"
+    ],
+    "深度": [
+      "c2d0b0e583793e7f"
+    ],
+    "化学": [
+      "c2d0b0e583793e7f"
+    ],
+    "实践": [
+      "c2d0b0e583793e7f"
+    ],
+    "器学": [
+      "c2d0b0e583793e7f"
+    ],
+    "性代": [
+      "c2d0b0e583793e7f"
+    ],
+    "目开发": [
+      "c2d0b0e583793e7f"
+    ],
+    "估与选": [
+      "c2d0b0e583793e7f"
+    ],
+    "率论与": [
+      "c2d0b0e583793e7f"
+    ],
+    "强化": [
+      "c2d0b0e583793e7f"
+    ],
+    "降维": [
+      "c2d0b0e583793e7f"
+    ],
+    "神经网": [
+      "c2d0b0e583793e7f"
+    ],
+    "项目": [
+      "c2d0b0e583793e7f"
+    ],
+    "开源": [
+      "c2d0b0e583793e7f"
+    ],
+    "数学基": [
+      "c2d0b0e583793e7f"
+    ],
+    "据处": [
+      "c2d0b0e583793e7f"
+    ],
+    "可视化": [
+      "c2d0b0e583793e7f"
+    ],
+    "语言": [
+      "c2d0b0e583793e7f"
+    ],
+    "以下": [
+      "c2d0b0e583793e7f"
+    ],
+    "数据可": [
+      "c2d0b0e583793e7f"
+    ],
+    "主项": [
+      "c2d0b0e583793e7f"
+    ],
+    "监督": [
+      "c2d0b0e583793e7f"
+    ],
+    "络基础": [
+      "c2d0b0e583793e7f"
+    ],
+    "性代数": [
+      "c2d0b0e583793e7f"
+    ],
+    "微积分": [
+      "c2d0b0e583793e7f"
+    ],
+    "估与": [
+      "c2d0b0e583793e7f"
+    ],
+    "循环神": [
+      "c2d0b0e583793e7f"
+    ],
+    "机视": [
+      "c2d0b0e583793e7f"
+    ],
+    "积分": [
+      "c2d0b0e583793e7f"
+    ],
+    "环神经": [
+      "c2d0b0e583793e7f"
+    ],
+    "与统": [
+      "c2d0b0e583793e7f"
+    ],
+    "算机视": [
+      "c2d0b0e583793e7f"
+    ],
+    "无监督": [
+      "c2d0b0e583793e7f"
+    ],
+    "聚类": [
+      "c2d0b0e583793e7f"
+    ],
+    "习基础": [
+      "c2d0b0e583793e7f"
+    ],
+    "积神": [
+      "c2d0b0e583793e7f"
+    ],
+    "数据": [
+      "c2d0b0e583793e7f"
+    ],
+    "论与": [
+      "c2d0b0e583793e7f"
+    ],
+    "与选择": [
+      "c2d0b0e583793e7f"
+    ],
+    "cnn": [
+      "c2d0b0e583793e7f"
+    ],
+    "经网络": [
+      "c2d0b0e583793e7f"
+    ],
+    "分类": [
+      "c2d0b0e583793e7f"
+    ],
+    "numpy": [
+      "c2d0b0e583793e7f"
+    ],
+    "pandas": [
+      "c2d0b0e583793e7f"
+    ],
+    "代数": [
+      "c2d0b0e583793e7f"
+    ],
+    "编程基": [
+      "c2d0b0e583793e7f"
+    ],
+    "度学": [
+      "c2d0b0e583793e7f"
+    ],
+    "学习路": [
+      "c2d0b0e583793e7f"
+    ],
+    "路径分": [
+      "c2d0b0e583793e7f"
+    ],
+    "微积": [
+      "c2d0b0e583793e7f"
+    ],
+    "模型评": [
+      "c2d0b0e583793e7f"
+    ],
+    "统计": [
+      "c2d0b0e583793e7f"
+    ],
+    "言处理": [
+      "c2d0b0e583793e7f"
+    ],
+    "机器学": [
+      "c2d0b0e583793e7f"
+    ],
+    "回归": [
+      "c2d0b0e583793e7f"
+    ],
+    "据可": [
+      "c2d0b0e583793e7f"
+    ],
+    "言处": [
+      "c2d0b0e583793e7f"
+    ],
+    "源项目": [
+      "c2d0b0e583793e7f"
+    ],
+    "概率": [
+      "c2d0b0e583793e7f"
+    ],
+    "分为": [
+      "c2d0b0e583793e7f"
+    ],
+    "matplotlib": [
+      "c2d0b0e583793e7f"
+    ],
+    "化学习": [
+      "c2d0b0e583793e7f"
+    ],
+    "学习基": [
+      "c2d0b0e583793e7f"
+    ],
+    "机器": [
+      "c2d0b0e583793e7f"
+    ],
+    "几个": [
+      "c2d0b0e583793e7f"
+    ],
+    "个阶": [
+      "c2d0b0e583793e7f"
+    ],
+    "自主项": [
+      "c2d0b0e583793e7f"
+    ],
+    "下几个": [
+      "c2d0b0e583793e7f"
+    ],
+    "python": [
+      "c2d0b0e583793e7f"
+    ],
+    "算机": [
+      "c2d0b0e583793e7f"
+    ],
+    "评估": [
+      "c2d0b0e583793e7f"
+    ],
+    "目贡献": [
+      "c2d0b0e583793e7f"
+    ],
+    "据可视": [
+      "c2d0b0e583793e7f"
+    ],
+    "计算机": [
+      "c2d0b0e583793e7f"
+    ],
+    "选择": [
+      "c2d0b0e583793e7f"
+    ],
+    "自然语": [
+      "c2d0b0e583793e7f"
+    ],
+    "rnn": [
+      "c2d0b0e583793e7f"
+    ],
+    "实践项": [
+      "c2d0b0e583793e7f"
+    ],
+    "网络": [
+      "c2d0b0e583793e7f"
+    ],
+    "源项": [
+      "c2d0b0e583793e7f"
+    ],
+    "语言处": [
+      "c2d0b0e583793e7f"
+    ],
+    "数学": [
+      "c2d0b0e583793e7f"
+    ],
+    "进阶": [
+      "c2d0b0e583793e7f"
+    ],
+    "经网": [
+      "c2d0b0e583793e7f"
+    ],
+    "督学": [
+      "c2d0b0e583793e7f"
+    ],
+    "径分为": [
+      "c2d0b0e583793e7f"
+    ],
+    "践项目": [
+      "c2d0b0e583793e7f"
+    ],
+    "率论": [
+      "c2d0b0e583793e7f"
+    ],
+    "推荐": [
+      "c2d0b0e583793e7f"
+    ],
+    "数据处": [
+      "c2d0b0e583793e7f"
+    ],
+    "习学": [
+      "c2d0b0e583793e7f"
+    ],
+    "神经": [
+      "c2d0b0e583793e7f"
+    ],
+    "推荐系": [
+      "c2d0b0e583793e7f"
+    ],
+    "荐系": [
+      "c2d0b0e583793e7f"
+    ],
+    "型评": [
+      "c2d0b0e583793e7f"
+    ],
+    "视化": [
+      "c2d0b0e583793e7f"
+    ],
+    "践项": [
+      "c2d0b0e583793e7f"
+    ],
+    "自主": [
+      "c2d0b0e583793e7f"
+    ],
+    "程基": [
+      "c2d0b0e583793e7f"
+    ],
+    "方向": [
+      "c2d0b0e583793e7f"
+    ],
+    "几个阶": [
+      "c2d0b0e583793e7f"
+    ],
+    "学基础": [
+      "c2d0b0e583793e7f"
+    ],
+    "目开": [
+      "c2d0b0e583793e7f"
+    ],
+    "系统": [
+      "c2d0b0e583793e7f"
+    ],
+    "与选": [
+      "c2d0b0e583793e7f"
+    ],
+    "分为以": [
+      "c2d0b0e583793e7f"
+    ],
+    "为以下": [
+      "c2d0b0e583793e7f"
+    ],
+    "线性代": [
+      "c2d0b0e583793e7f"
+    ],
+    "进阶方": [
+      "c2d0b0e583793e7f"
+    ],
+    "编程": [
+      "c2d0b0e583793e7f"
+    ],
+    "荐系统": [
+      "c2d0b0e583793e7f"
+    ],
+    "器学习": [
+      "c2d0b0e583793e7f"
+    ],
+    "学习": [
+      "c2d0b0e583793e7f"
+    ],
+    "程基础": [
+      "c2d0b0e583793e7f"
+    ],
+    "优化": [
+      "c2d0b0e583793e7f"
+    ],
+    "理论": [
+      "c2d0b0e583793e7f"
+    ],
+    "积神经": [
+      "c2d0b0e583793e7f"
+    ],
+    "习路": [
+      "c2d0b0e583793e7f"
+    ],
+    "基础": [
+      "c2d0b0e583793e7f"
+    ],
+    "习基": [
+      "c2d0b0e583793e7f"
+    ],
+    "项目贡": [
+      "c2d0b0e583793e7f"
+    ],
+    "习路径": [
+      "c2d0b0e583793e7f"
+    ],
+    "阶段": [
+      "c2d0b0e583793e7f"
+    ],
+    "环神": [
+      "c2d0b0e583793e7f"
+    ],
+    "习学习": [
+      "c2d0b0e583793e7f"
+    ],
+    "与统计": [
+      "c2d0b0e583793e7f"
+    ],
+    "阶方向": [
+      "c2d0b0e583793e7f"
+    ],
+    "项目开": [
+      "c2d0b0e583793e7f"
+    ],
+    "自然": [
+      "c2d0b0e583793e7f"
+    ],
+    "径分": [
+      "c2d0b0e583793e7f"
+    ],
+    "模型": [
+      "c2d0b0e583793e7f"
+    ],
+    "卷积": [
+      "c2d0b0e583793e7f"
+    ],
+    "开发": [
+      "c2d0b0e583793e7f"
+    ],
+    "督学习": [
+      "c2d0b0e583793e7f"
+    ],
+    "开源项": [
+      "c2d0b0e583793e7f"
+    ],
+    "无监": [
+      "c2d0b0e583793e7f"
+    ],
+    "线性": [
+      "c2d0b0e583793e7f"
+    ],
+    "竞赛": [
+      "c2d0b0e583793e7f"
+    ],
+    "seaborn": [
+      "c2d0b0e583793e7f"
+    ],
+    "论与统": [
+      "c2d0b0e583793e7f"
+    ],
+    "kaggle": [
+      "c2d0b0e583793e7f"
+    ],
+    "学习学": [
+      "c2d0b0e583793e7f"
+    ]
+  },
+  "saved_at": "2025-10-28T15:01:36.950449"
+}

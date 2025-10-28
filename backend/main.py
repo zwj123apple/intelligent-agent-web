@@ -1,5 +1,5 @@
 """ FastAPI后端 - 智能Agent系统API """
-from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect,status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List, Optional, Dict, Any
@@ -7,6 +7,8 @@ from datetime import datetime, timezone
 from contextlib import asynccontextmanager
 import asyncio
 import json
+import uuid       # 1. 新增导入
+import threading  # 2. 新增导入
 
 # 导入核心模块（请确保这些模块存在并导出预期类）
 from agent import QwenAgent
@@ -59,6 +61,8 @@ single_agent: Optional[QwenAgent] = None
 multi_agent_system: Optional[MultiAgentSystem] = None
 kb: Optional[KnowledgeBase] = None
 
+tasks_db: Dict[str, Dict[str, Any]] = {}
+
 
 # ============== 数据模型 ==============
 class ChatRequest(BaseModel):
@@ -89,6 +93,56 @@ class KnowledgeSearchRequest(BaseModel):
 class MessageHistory(BaseModel):
     messages: List[Dict[str, Any]]
 
+# 4. 新增: 多Agent任务请求模型
+class MultiAgentTaskRequest(BaseModel):
+    request: str
+
+# 5. 新增: 多Agent任务ID响应模型
+class MultiAgentTaskID(BaseModel):
+    task_id: str
+
+# 6. 新增: 多Agent任务状态响应模型
+class MultiAgentTaskStatus(BaseModel):
+    status: str  # PENDING, RUNNING, COMPLETED, FAILED
+    result: Optional[Any] = None
+
+    # ============== 后台工作者 ==============
+
+# 7. 新增: 后台执行函数
+def _run_task_wrapper(task_id: str, user_request: str):
+    """
+    这是在单独线程中运行的函数，用于执行耗时的多Agent任务
+    """
+    global multi_agent_system, tasks_db
+
+    if multi_agent_system is None:
+        print(f"❌ 任务 {task_id} 失败: MultiAgentSystem 未初始化")
+        tasks_db[task_id] = {"status": "FAILED", "result": "MultiAgentSystem 未初始化"}
+        return
+
+    print(f"🚀 任务 {task_id} 开始: {user_request}")
+
+    # 立即更新状态为 "RUNNING"
+    if task_id in tasks_db:
+        tasks_db[task_id]["status"] = "RUNNING"
+
+    try:
+        # 执行你现有的、耗时的同步函数
+        final_result = multi_agent_system.execute_task(user_request, verbose=True)
+
+        # 任务成功
+        if task_id in tasks_db:
+            tasks_db[task_id]["status"] = "COMPLETED"
+            tasks_db[task_id]["result"] = final_result
+            print(f"✅ 任务 {task_id} 完成")
+
+    except Exception as e:
+        # 任务失败
+        error_msg = str(e)
+        print(f"❌ 任务 {task_id} 失败: {error_msg}")
+        if task_id in tasks_db:
+            tasks_db[task_id]["status"] = "FAILED"
+            tasks_db[task_id]["result"] = error_msg
 
 # ============== 基础接口 ==============
 @app.get("/")
@@ -101,6 +155,8 @@ async def root():
         "endpoints": {
             "docs": "/docs",
             "chat": "/api/chat",
+            "multi_agent_start": "/api/multi-agent/start-task",
+            "multi_agent_status": "/api/multi-agent/task-status/{task_id}",
             "knowledge": "/api/knowledge",
             "memory": "/api/memory"
         }
@@ -124,7 +180,10 @@ async def health_check():
 # ============== 对话接口 ==============
 @app.post("/api/chat", response_model=ChatResponse)
 async def chat(request: ChatRequest):
-    """对话接口（单次请求 — 非流式）"""
+    """
+    对话接口（单次请求 — 非流式）
+    8. 修改: 移除 "multi" 模式支持，强制走异步API
+    """
     try:
         if request.mode == "single":
             if single_agent is None:
@@ -138,23 +197,12 @@ async def chat(request: ChatRequest):
                 mode="single",
                 timestamp=datetime.now(timezone.utc).isoformat()
             )
-
-        elif request.mode == "multi":
-            if multi_agent_system is None:
-                raise HTTPException(status_code=500, detail="multi_agent_system 未初始化")
-
-            loop = asyncio.get_running_loop()
-            result = await loop.run_in_executor(None, multi_agent_system.execute_task, request.message, False)
-            resp_text = result if isinstance(result, str) else json.dumps(result, ensure_ascii=False)
-
-            return ChatResponse(
-                response=resp_text,
-                mode="multi",
-                timestamp=datetime.now(timezone.utc).isoformat()
-            )
-
         else:
-            raise HTTPException(status_code=400, detail="Invalid mode, must be 'single' or 'multi'")
+            # 强制 multi 模式使用新的异步端点
+            raise HTTPException(
+                status_code=400,
+                detail="Invalid mode. 'multi' mode must use the '/api/multi-agent/start-task' endpoint."
+            )
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -162,7 +210,10 @@ async def chat(request: ChatRequest):
 
 @app.websocket("/ws/chat")
 async def websocket_chat(websocket: WebSocket):
-    """WebSocket 流式对话"""
+    """
+    WebSocket 流式对话
+    9. 修改: 同样移除 "multi" 模式支持
+    """
     await websocket.accept()
     try:
         while True:
@@ -178,19 +229,71 @@ async def websocket_chat(websocket: WebSocket):
 
                 # 模拟流式分片发送
                 for i in range(0, len(response), 100):
-                    await websocket.send_json({"type": "chunk", "content": response[i:i+100]})
+                    await websocket.send_json({"type": "chunk", "content": response[i:i + 100]})
                     await asyncio.sleep(0.02)
-            elif mode == "multi" and multi_agent_system:
-                loop = asyncio.get_running_loop()
-                result = await loop.run_in_executor(None, multi_agent_system.execute_task, message, False)
-                result_text = result if isinstance(result, str) else json.dumps(result, ensure_ascii=False)
-                await websocket.send_json({"type": "chunk", "content": result_text})
             else:
-                await websocket.send_json({"type": "error", "message": "Agent 未初始化"})
+                await websocket.send_json({"type": "error", "message": "Mode not supported or Agent not initialized"})
 
             await websocket.send_json({"type": "end", "timestamp": datetime.now(timezone.utc).isoformat()})
     except WebSocketDisconnect:
         print("WebSocket 连接断开")
+
+
+# ... (记忆管理接口 Memory Management ... 不变) ...
+# ... (知识库接口 Knowledge Base ... 不变) ...
+
+
+# ============== 多Agent系统接口 ==============
+
+# ... (get_multi_agent_status 和 get_agents_info 接口不变) ...
+
+
+# 10. 新增: 启动多Agent任务的API
+@app.post("/api/multi-agent/start-task",
+          response_model=MultiAgentTaskID,
+          status_code=status.HTTP_202_ACCEPTED)
+async def start_multi_agent_task(request: MultiAgentTaskRequest):
+    """
+    API 1: 启动一个耗时的多Agent任务 (立即返回)
+    """
+    global tasks_db
+
+    # 1. 生成 Task ID
+    task_id = str(uuid.uuid4())
+
+    # 2. 初始化任务状态
+    tasks_db[task_id] = {
+        "status": "PENDING",  # PENDING, RUNNING, COMPLETED, FAILED
+        "result": None,
+        "start_time": datetime.now(timezone.utc).isoformat()
+    }
+
+    # 3. 启动后台线程执行
+    thread = threading.Thread(
+        target=_run_task_wrapper,
+        args=(task_id, request.request)
+    )
+    thread.start()
+
+    # 4. 立即返回 Task ID
+    return MultiAgentTaskID(task_id=task_id)
+
+
+# 11. 新增: 轮询任务状态的API
+@app.get("/api/multi-agent/task-status/{task_id}",
+         response_model=MultiAgentTaskStatus)
+async def get_multi_agent_task_status(task_id: str):
+    """
+    API 2: 轮询任务状态
+    """
+    global tasks_db
+
+    task = tasks_db.get(task_id)
+
+    if not task:
+        raise HTTPException(status_code=404, detail="Task not found")
+
+    return MultiAgentTaskStatus(status=task["status"], result=task["result"])
 
 
 # ============== 记忆管理接口 ==============
@@ -389,12 +492,15 @@ async def get_multi_agent_status():
 
         return {
             "status": status,
+            # 💡 关键修改：增加 final_result 字段
             "execution_history": [
                 {
                     "request": h["request"][:100],
+                    "final_result": h.get("final_result", "任务进行中或结果缺失")[:500], # 返回最终结果摘要
                     "timestamp": h["timestamp"]
                 }
-                for h in multi_agent_system.execution_history[-5:]
+                # 倒序显示，最新结果在最上面
+                for h in multi_agent_system.execution_history[::-1]
             ]
         }
     except Exception as e:
@@ -420,6 +526,27 @@ async def get_agents_info():
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+
+@app.post("/api/multi-agent/clear-all")
+async def clear_all_multi_agent_tasks():
+    """清空所有任务记录和Agent历史，恢复系统到初始状态"""
+    global tasks_db, multi_agent_system
+
+    if multi_agent_system is None:
+        raise HTTPException(status_code=500, detail="MultiAgentSystem 未初始化")
+
+    try:
+        # 1. 清空当前任务队列/状态
+        tasks_db = {}
+
+        # 2. 调用 MultiAgentSystem 的重置方法
+        multi_agent_system.reset_system()
+
+        return {"message": "多Agent系统已重置，所有任务和历史记录已清空"}
+
+    except Exception as e:
+        print(f"❌ 系统重置失败: {e}")
+        raise HTTPException(status_code=500, detail=f"系统重置失败: {str(e)}")
 
 # ============== 工具接口 ==============
 

@@ -200,6 +200,70 @@ export const AgentProvider = ({ children }) => {
       const response = await fetch(`${API_BASE_URL}/api/multi-agent/agents`);
       return response.json();
     },
+    startTask: async (task) => {
+      const response = await fetch(
+        `${API_BASE_URL}/api/multi-agent/start-task`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ request: task }),
+        }
+      );
+
+      // 1. 检查响应状态码
+      if (!response.ok) {
+        // 2. 尝试读取文本，而不是直接解析 JSON
+        const errorText = await response.text();
+
+        // 3. 抛出更详细的错误
+        try {
+          // 如果是 FastAPI 正常的 JSON 错误响应 (e.g. 422, 500)
+          const errorData = JSON.parse(errorText);
+          throw new Error(
+            errorData.detail || errorData.message || "后端返回 JSON 错误"
+          );
+        } catch (e) {
+          // 如果不是 JSON，就是原始的文本或空响应
+          console.error("Non-JSON/Empty Response Received:", errorText);
+          throw new Error(
+            `任务启动失败: 后端返回非 JSON 或空响应 (Status: ${
+              response.status
+            }). 原始响应: ${errorText.substring(0, 50)}...`
+          );
+        }
+      }
+
+      // 4. 只有在确认响应OK后，才解析 JSON
+      return response.json();
+    },
+    // 【新增】: 获取任务状态
+    getTaskStatus: async (taskId) => {
+      const response = await fetch(
+        `${API_BASE_URL}/api/multi-agent/task-status/${taskId}`
+      );
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.detail || "Failed to get task status");
+      }
+      // 预期返回 { status: "...", result: "..." }
+      return response.json();
+    },
+
+    clearAllTasks: async () => {
+      const response = await fetch(
+        `${API_BASE_URL}/api/multi-agent/clear-all`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+      if (!response.ok) {
+        throw new Error("清空任务失败，HTTP 状态码: " + response.status);
+      }
+      return response.json();
+    },
   };
 
   // 初始化时获取统计数据

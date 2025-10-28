@@ -14,8 +14,10 @@ Thumbs.db
 # 2. Python 后端相关 (backend 目录)
 # ========================
 # 虚拟环境目录
-venv/
-.env/
+venv
+.env
+/backend/venv/
+/backend/.env/
 
 # Python 编译产物
 __pycache__/
@@ -26,6 +28,7 @@ __pycache__/
 
 # Python 依赖安装目录 (通常在 venv 内部，但保险起见)
 /backend/env/
+/backend/.idea/
 /backend/lib/
 
 # Python Wheel 文件
